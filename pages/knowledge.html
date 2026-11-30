@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="คลังความรู้การดูแลผู้ป่วยประคับประคอง สำหรับผู้ป่วย ครอบครัว และผู้ดูแล ศูนย์บริรักษ์ ศิริราช">
+<link rel="icon" href="../images/logo-stacked.png">
+<title>ความรู้ | ศูนย์บริรักษ์ ศิริราช</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/knowledge.css">
+</head>
+<body data-base="../" data-page="knowledge">
+<div id="site-header"></div>
+<main><div class="wrap">
+  <div class="page-head tight"><h1>ความรู้</h1><p>คลังความรู้และคู่มือการดูแลผู้ป่วยประคับประคอง สำหรับผู้ป่วย ครอบครัว และผู้ดูแล</p></div>
+  <div class="k-layout">
+    <section class="k-main" aria-label="รายการความรู้">
+      <label for="k-q" class="k-sr">ค้นหาความรู้</label>
+      <form id="k-search" class="search k-search" role="search"><input id="k-q" type="search" placeholder="ค้นหาความรู้ เช่น ความเจ็บปวด, อาหาร, การสื่อสาร"><button type="submit" aria-label="ค้นหา">🔍</button></form>
+      <p id="k-status" class="k-status" aria-live="polite"></p>
+      <div id="k-list" class="k-list"></div>
+      <p id="k-empty" class="k-empty" hidden>ไม่พบความรู้ที่ตรงกับเงื่อนไข ลองใช้คำอื่น หรือเลือกหมวดหมู่ "ทั้งหมด" ดูนะคะ</p>
+      <nav id="k-pager" class="pager" aria-label="หน้า"></nav>
+    </section>
+    <aside class="k-side" aria-label="เมนูความรู้">
+      <section class="k-box"><h2>หมวดหมู่ความรู้</h2><ul id="k-cats" class="k-cats"></ul></section>
+      <section class="k-box"><h2>ความรู้ล่าสุด</h2><ul id="k-latest" class="k-latest"></ul></section>
+    </aside>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="../data/data.js"></script>
+<script src="../js/site-data.js"></script>
+<script src="../js/components.js"></script>
+<script src="../js/effects.js"></script>
+<script src="../js/knowledge.js"></script>
+</body>
+</html>
