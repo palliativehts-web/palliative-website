@@ -1,0 +1,101 @@
+{
+  "site_name": "ศูนย์บริรักษ์ ศิริราช",
+  "tagline": "พื้นที่แห่งความรู้และการดูแล สำหรับผู้ป่วย ครอบครัว และผู้ดูแล",
+  "logo": "/images/uploads/ดีไซน์ที่ยังไม่ได้ตั้งชื่อ (6).png",
+  "menu": [
+    {
+      "page": "home",
+      "label": "หน้าหลัก",
+      "show": true
+    },
+    {
+      "page": "posts",
+      "label": "โพสต์",
+      "show": false
+    },
+    {
+      "page": "about",
+      "label": "เกี่ยวกับ",
+      "show": true
+    },
+    {
+      "page": "knowledge",
+      "label": "Pallitative",
+      "show": true
+    },
+    {
+      "page": "articles",
+      "label": "บทความและข่าวสาร",
+      "show": true
+    },
+    {
+      "page": "stories",
+      "label": "เรื่องสั้น",
+      "show": true
+    },
+    {
+      "page": "media",
+      "label": "สื่อ",
+      "show": true
+    },
+    {
+      "page": "contact",
+      "label": "ติดต่อเรา",
+      "show": true
+    }
+  ],
+  "footer_columns": [
+    {
+      "title": "เมนู",
+      "links": [
+        {
+          "label": "เกี่ยวกับ",
+          "page": "about",
+          "url": ""
+        },
+        {
+          "label": "pallitative",
+          "page": "knowledge",
+          "url": ""
+        },
+        {
+          "label": "บทความและข่าวสาร",
+          "page": "articles",
+          "url": ""
+        },
+        {
+          "label": "เรื่องสั้นและหนังสือ",
+          "page": "stories",
+          "url": ""
+        },
+        {
+          "label": "สื่อ",
+          "page": "media",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "title": "ข้อมูลสำหรับผู้ป่วย",
+      "links": [
+        {
+          "label": "การจัดการอาการ",
+          "page": "",
+          "url": "http://127.0.0.1:5500/pages/knowledge.html?cat=sso-1"
+        },
+        {
+          "label": "ครอบครัว",
+          "page": "",
+          "url": "http://127.0.0.1:5500/pages/knowledge.html?cat=c20261113083204"
+        },
+        {
+          "label": "เครื่องมือและคู่มือ",
+          "page": "",
+          "url": "http://127.0.0.1:5500/pages/knowledge.html?cat=sso"
+        }
+      ]
+    }
+  ],
+  "footer_contact_title": "ติดต่อเรา",
+  "copyright": "© 2569 ศูนย์บริรักษ์ ศิริราช สงวนลิขสิทธิ์"
+}

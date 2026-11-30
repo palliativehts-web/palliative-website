@@ -1,0 +1,67 @@
+{
+ "items": [
+  {
+   "id": "siir-palliative-care",
+   "title": "SiIR: การดูแลแบบประคับประคอง",
+   "image": "/images/uploads/Compassionate Palliative Care Team.png",
+   "excerpt": "เมื่อมะเร็งเข้าสู่ระยะลุกลาม การรักษาหลักที่มุ่งเป้าไปที่การกำจัดมะเร็งอาจไม่คำตอบสุดท้าย แต่ยังมีแนวทางการดูแลที่สำคัญไม่แพ้กัน นั่นคือ \"การดูแลแบบประคับประคอง\" (Palliative Care)",
+   "body": "",
+   "date": "2026-11-12",
+   "featured": true
+  },
+  {
+   "id": "parliament-palliative-care",
+   "title": "\"เอกภพ\" ตั้งกระทู้จี้รัฐยกระดับ 'Palliative Care' ด้าน 'พัฒนา' โต้ไม่ได้นิ่งนอนใจ เดินหน้าขยายบริการ",
+   "image": "/images/uploads/‘Palliative Care’.png",
+   "excerpt": "เมื่อวันที่ 14 พ.ค. 2569 ที่รัฐสภา ในการประชุมสภาผู้แทนราษฎร นายเอกภพ สิทธิวรรณธนะ ผู้สมัครสมาชิกสภาผู้แทนราษฎรแบบบัญชีรายชื่อ พรรคประชาชน ตั้งกระทู้ถามเรื่องแนวทางการยกระดับการดูแลแบบประคับประคองประเทศไทย...",
+   "body": "",
+   "date": "2026-11-12",
+   "featured": true
+  },
+  {
+   "id": "cra-cancer-care-2025",
+   "title": "เชิญเข้าร่วมรับฟังเสวนา CRA Cancer Care \"World Hospice & Palliative care day 2025\"",
+   "image": "/images/uploads/Compassionate Hospice Care Seminar Poster.png",
+   "excerpt": "เชิญเข้าร่วมรับฟังเสวนา CRA Cancer Care \"World Hospice & Palliative care day 2025\" วิวัฒนาการด้านการพัฒนาการดูแลผู้ป่วยโรคมะเร็ง ของโรงพยาบาลจุฬาภรณ์ และการดูแลผู้ป่วยแบบประคับประคอง โดย...",
+   "body": "",
+   "date": "",
+   "featured": true
+  },
+  {
+   "id": "palliative-care-terminal",
+   "title": "Palliative care กับผู้ป่วยระยะสุดท้าย",
+   "image": "/images/uploads/Holistic Care and Family Comfort.png",
+   "excerpt": "Palliative care เป็นรูปแบบการดูแลสุขภาพแบบองค์รวมสำหรับผู้ป่วยด้วยโรคที่คุกคามต่อชีวิต ซึ่ง ไม่สามารถรักษาให้หายขาดได้ รวมทั้งผู้ป่วยที่ป่วยด้วยโรคระยะสุดท้าย และครอบครัวของผู้ป่วย...",
+   "body": "",
+   "date": "",
+   "featured": true
+  },
+  {
+   "id": "palliative-not-waiting-to-die",
+   "title": "Palliative Care ≠ รอวันตาย แต่มันคือการ \"เพิ่มชีวิต ให้กับวันเวลาที่เหลืออยู่\"",
+   "image": "/images/uploads/Palliative Care_ เพิ่มชีวิตให้แมว.png",
+   "excerpt": "หมอครับ... ถ้าเราเลือกแบบประคับประคอง แปลว่าเราทิ้งแมวไปใช่ไหม? แปลว่าเราไม่สู้แล้วใช่ไหม?",
+   "body": "",
+   "date": "",
+   "featured": true
+  },
+  {
+   "id": "family-doctor-palliative-care",
+   "title": "\"หมอครอบครัว\" ดันภารกิจ ควรสื่อสาร ปชช.ให้รู้จัก \"การดูแลผู้ป่วยระยะสุดท้าย\" มากขึ้น",
+   "image": "/images/uploads/Family Doctor’s Compassionate Care Poster.png",
+   "excerpt": "\"หมอครอบครัว\" ดันภารกิจควรสื่อสาร ปชช.ให้รู้จักการดูแลแบบประคับประคอง หรือ \"Palliative Care\" มากขึ้น พร้อมเสนอ โรงพยาบาลศูนย์ (รพศ.) ควรมี \"แพทย์-พยาบาล\" ประจำอย่างน้อย 2 คน รวมทั้งดูแลความก้าวหน้า-ค่าตอบแทนบุคลากรด้วย",
+   "body": "",
+   "date": "",
+   "featured": false
+  },
+  {
+   "id": "ir-doctor-palliative-care",
+   "title": "Palliative Care: \"หมอ IR\" กับการดูแลที่ไม่สิ้นสุด",
+   "image": "/images/uploads/Palliative Care_ หมอ IR ดูแลไม่สิ้นสุด.png",
+   "excerpt": "(รอข้อความย่อจากทีม)",
+   "body": "",
+   "date": "",
+   "featured": true
+  }
+ ]
+}
