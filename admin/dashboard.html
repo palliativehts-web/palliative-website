@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>หน้าภาพรวม | จัดการเนื้อหา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#438FCB;--primary-d:#2F73AA;--secondary:#DCEFFA;--bg:#F5F8FB;--surface:#fff;--text:#263746;--muted:#718096;--ok:#2E9D72;--warn:#E8A23A;--danger:#D9534F;--line:#E2EAF1;--r:14px}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--primary-d)}
+:focus-visible{outline:3px solid #1d4f7c;outline-offset:2px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;margin-right:auto}
+.brand img{height:44px;width:auto;max-width:160px;object-fit:contain;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--primary);background:var(--surface);color:var(--primary-d);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--secondary)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-d);border-color:var(--primary-d)}
+main{padding:28px 0 56px}
+h1{font-size:30px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 24px}
+h2{font-size:21px;margin:34px 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat b{display:block;font-size:38px;line-height:1.1;color:var(--primary-d)}
+.stat span{color:var(--muted)}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.addrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#addpanel{display:none;margin-top:14px;padding:16px;background:var(--secondary);border-radius:12px}
+#addpanel.open{display:flex;gap:12px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-height:96px}
+.tile:hover{border-color:var(--primary);box-shadow:0 2px 10px rgba(67,143,203,.15)}
+.tile strong{display:block;font-size:18px;color:var(--primary-d)}
+.tile small{color:var(--muted);font-size:15px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+ul.list li:last-child{border-bottom:0}
+ul.list .t{flex:1 1 260px;font-weight:600}
+ul.list .d{color:var(--muted);font-size:15px}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--ok);color:#1d6e50;background:#E6F5EF}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--secondary)}
+td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:6px 0}
+.warn{border-left:6px solid var(--warn);background:#FFF8EA}
+.err{color:#9b2c2c}
+@media(max-width:600px){h1{font-size:25px}.btn{width:100%}.brand{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><img id="logo" alt="" hidden><span id="sitename">ศูนย์บริรักษ์ ศิริราช</span></div>
+  <a class="btn" href="../" target="_blank" rel="noopener">ดูเว็บไซต์จริง</a>
+  <a class="btn primary" id="enter" href="./">เข้าสู่หน้าแก้ไขเนื้อหา</a>
+</div></header>
+
+<main><div class="wrap">
+  <h1>หน้าภาพรวม</h1>
+  <p class="lead">ยินดีต้อนรับ เริ่มงานได้จากปุ่มด้านล่าง ทุกอย่างที่กดบันทึกจะขึ้นเว็บไซต์จริงภายใน 1-2 นาที</p>
+
+  <section aria-labelledby="h-now">
+    <h2 id="h-now" style="margin-top:0">วันนี้ต้องการจัดการอะไร?</h2>
+    <div class="card">
+      <div class="addrow">
+        <button class="btn primary" id="addbtn" type="button" aria-expanded="false" aria-controls="addpanel">เพิ่มเนื้อหาใหม่</button>
+      </div>
+      <div id="addpanel">
+        <a class="btn primary" href="./#/collections/articles/new">เขียนบทความใหม่</a>
+        <a class="btn" href="./#/collections/knowledge/new">เขียนความรู้ใหม่</a>
+        <a class="btn" href="./#/collections/data/entries/stories">เพิ่มเรื่องสั้นหรือหนังสือ</a>
+      </div>
+    </div>
+    <div class="tiles" style="margin-top:14px">
+      <a class="tile" href="./#/collections/articles"><strong>บทความทั้งหมด</strong><small>ดู แก้ไข หรือซ่อนบทความ</small></a>
+      <a class="tile" href="./#/collections/knowledge"><strong>ความรู้</strong><small>คู่มือและเรื่องความรู้ในหน้า ความรู้</small></a>
+      <a class="tile" href="./#/collections/knowledge_categories"><strong>หมวดหมู่ความรู้</strong><small>เพิ่ม แก้ไข และเรียงหมวดหมู่</small></a>
+      <a class="tile" href="./#/collections/data/entries/stories"><strong>เรื่องสั้นและหนังสือ</strong><small>แก้รายการที่แสดงบนเว็บ</small></a>
+      <a class="tile" href="./#/collections/pages/entries/home"><strong>หน้าหลัก</strong><small>ข้อความและรูปในหน้าแรก</small></a>
+      <a class="tile" href="./#/collections/pages/entries/about"><strong>เกี่ยวกับ</strong><small>ข้อมูลและบริการของศูนย์</small></a>
+      <a class="tile" href="./#/collections/pages/entries/media"><strong>สื่อ (แกลเลอรีรูป)</strong><small>หน้าสื่อและภาพประกอบ</small></a>
+      <a class="tile" href="./#/collections/site_settings/entries/contact"><strong>ติดต่อเรา</strong><small>เบอร์โทร อีเมล ที่อยู่</small></a>
+      <a class="tile" href="./#/collections/site_settings/entries/settings"><strong>ตั้งค่าเว็บไซต์</strong><small>ชื่อเว็บ โลโก้ เมนู ส่วนท้าย</small></a>
+      <a class="tile" href="./#/assets"><strong>คลังรูปภาพ</strong><small>อัปโหลดและเลือกรูป</small></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sum">
+    <h2 id="h-sum">สรุปเนื้อหาบนเว็บไซต์</h2>
+    <div class="stats">
+      <div class="card stat"><b id="n-art">–</b><span>บทความที่เผยแพร่แล้ว</span></div>
+      <div class="card stat"><b id="n-feat">–</b><span>บทความที่ขึ้นหน้าหลัก</span></div>
+      <div class="card stat"><b id="n-story">–</b><span>เรื่องสั้นและหนังสือ</span></div>
+    </div>
+    <p class="note" id="stat-note">ตัวเลขนับจากข้อมูลที่เผยแพร่แล้วบนเว็บไซต์ ไม่รวมบทความฉบับร่าง ดูฉบับร่างได้ที่รายการบทความ แล้วเลือก Filter &gt; ฉบับร่าง</p>
+  </section>
+
+  <section aria-labelledby="h-latest">
+    <h2 id="h-latest">บทความล่าสุดบนเว็บไซต์</h2>
+    <div class="card"><ul class="list" id="latest"><li>กำลังโหลด…</li></ul></div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">เขียนบทความและเผยแพร่อย่างไร</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>กด <b>เขียนบทความใหม่</b> แล้วกรอกหัวข้อ ข้อความย่อ และเลือกรูปปก</li>
+        <li>เขียนเนื้อหาเต็มในช่อง “เนื้อหาเต็ม” ดูตัวอย่างหน้าเว็บได้ทางด้านขวา</li>
+        <li>ถ้ายังเขียนไม่เสร็จ ให้เปิดสวิตช์ <b>ฉบับร่าง</b> ไว้ก่อน บทความจะยังไม่แสดงบนเว็บ</li>
+        <li>เมื่อพร้อม ปิดสวิตช์ฉบับร่าง แล้วกด <b>Save</b></li>
+        <li>รอประมาณ 1-2 นาที แล้วกด “ดูเว็บไซต์จริง” เพื่อตรวจผล</li>
+      </ol>
+    </div>
+    <div class="card warn" style="margin-top:14px">
+      <b>ควรรู้ก่อนกด Save:</b> การกด Save จะบันทึกลงระบบและอัปเดตเว็บไซต์จริงทันที ยังไม่มีขั้นตอนตรวจก่อนเผยแพร่ ถ้าไม่แน่ใจ ให้เปิดสวิตช์ฉบับร่างก่อน
+    </div>
+  </section>
+
+  <section aria-labelledby="h-gloss">
+    <h2 id="h-gloss">ปุ่มภาษาอังกฤษในหน้าแก้ไข แปลว่าอะไร</h2>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>ปุ่ม</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td>Save</td><td>บันทึกและอัปเดตเว็บไซต์จริง</td></tr>
+          <tr><td>New</td><td>สร้างรายการใหม่</td></tr>
+          <tr><td>Delete</td><td>ลบ (ลบจริง ใช้ด้วยความระมัดระวัง ถ้าแค่ไม่อยากให้แสดง ให้ใช้สวิตช์ฉบับร่างแทน)</td></tr>
+          <tr><td>Sort</td><td>เรียงลำดับรายการ</td></tr>
+          <tr><td>Filter</td><td>กรองรายการ เช่น ดูเฉพาะฉบับร่าง</td></tr>
+          <tr><td>Browse</td><td>เลือกไฟล์รูปจากเครื่อง</td></tr>
+          <tr><td>Replace / Remove</td><td>เปลี่ยนรูป / เอารูปออก</td></tr>
+          <tr><td>Today / Clear</td><td>ใส่วันที่วันนี้ / ล้างวันที่</td></tr>
+          <tr><td>Edit / Preview</td><td>ช่องกรอกข้อมูล / ตัวอย่างหน้าเว็บ</td></tr>
+          <tr><td>Search for contents</td><td>ค้นหาเนื้อหา</td></tr>
+          <tr><td>Sign Out</td><td>ออกจากระบบ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div></main>
+
+<script>
+(function(){
+  /* โหมดฝังในหน้า CMS (เปิดจากปุ่ม "หน้าภาพรวม" ใน admin/index.html) */
+  var EMBED=/[?&]embed=1/.test(location.search);
+  function post(m){try{parent.postMessage(m,location.origin)}catch(e){}}
+  if(EMBED){
+    document.documentElement.classList.add('embed');
+    var en=document.getElementById('enter');en.textContent='ปิดหน้าภาพรวม';en.setAttribute('href','#');
+  }
+  document.addEventListener('click',function(e){
+    if(!EMBED)return;
+    var a=e.target.closest&&e.target.closest('a');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(a.id==='enter'){e.preventDefault();post({type:'dash-close'});return}
+    if(h.indexOf('./#/')===0){e.preventDefault();post({type:'sveltia-goto',hash:h.slice(2)})}
+  });
+
+  var btn=document.getElementById('addbtn'),panel=document.getElementById('addpanel');
+  btn.addEventListener('click',function(){var o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')});
+
+  function get(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+  function thDate(s){
+    if(!s)return 'ไม่ระบุวันที่';
+    var d=new Date(s);if(isNaN(d))return String(s);
+    return d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  /* ชื่อเว็บและโลโก้จากข้อมูลจริง (ถ้าโหลดไม่ได้ ใช้ข้อความเดิม) */
+  get('../data/pages/settings.json').then(function(s){
+    if(s.site_name)document.getElementById('sitename').textContent=s.site_name;
+    if(s.logo){var im=document.getElementById('logo');im.onload=function(){im.hidden=false};im.onerror=function(){im.hidden=true};im.src=encodeURI(s.logo)}
+  }).catch(function(){});
+
+  get('../data/articles.json').then(function(j){
+    var items=Array.isArray(j.items)?j.items:[];
+    document.getElementById('n-art').textContent=items.length;
+    document.getElementById('n-feat').textContent=items.filter(function(a){return a.featured===true}).length;
+    var ul=document.getElementById('latest');
+    if(!items.length){ul.innerHTML='<li>ยังไม่มีบทความที่เผยแพร่</li>';return}
+    ul.innerHTML=items.slice(0,5).map(function(a){
+      return '<li><a class="t" href="./#/collections/articles/entries/'+encodeURIComponent(a.id)+'">'+esc(a.title||'(ไม่มีชื่อ)')+'</a>'+
+             '<span class="d">'+esc(thDate(a.date))+'</span><span class="badge">เผยแพร่แล้ว</span></li>';
+    }).join('');
+  }).catch(function(){
+    document.getElementById('latest').innerHTML='<li class="err">โหลดรายการบทความไม่ได้ ลองรีเฟรชหน้านี้ หรือเปิดผ่านเว็บไซต์จริงแทนการเปิดไฟล์โดยตรง</li>';
+  });
+
+  get('../data/stories.json').then(function(j){
+    document.getElementById('n-story').textContent=Array.isArray(j.items)?j.items.length:0;
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

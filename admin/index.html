@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>จัดการเนื้อหา</title>
+<!-- ฟอนต์ Sarabun สำหรับหน้า CMS (ถ้าไม่ต้องการ ลบบล็อก link และ style ชุดนี้ได้เลย) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root, body, button, input, textarea, select { font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif !important; }
+</style>
+<!-- ธีมสีฟ้า Friendly Healthcare ตาม Brief ทำให้หน้า CMS เป็นโทนสว่างเสมอ (ลบบล็อก style นี้ทั้งก้อนเพื่อกลับเป็นหน้าตาเดิมของ Sveltia) -->
+<style id="cms-theme">
+ html:root{
+  /* สีหลัก: ใช้เฉดฟ้าเข้มขึ้นเล็กน้อยจาก #438FCB เพื่อให้ตัวหนังสือสีขาวบนปุ่มอ่านชัด */
+  --sui-primary-accent-color:#2F73AA !important;
+  --sui-primary-accent-color-light:#438FCB !important;
+  --sui-primary-accent-color-dark:#245A87 !important;
+  --sui-primary-accent-color-inverted:#FFFFFF !important;
+  --sui-primary-accent-color-text:#2F73AA !important;
+  --sui-primary-accent-color-translucent:rgba(67,143,203,.16) !important;
+  --sui-primary-accent-color-translucent-light:rgba(67,143,203,.08) !important;
+  --sui-focus-ring-color:#245A87 !important;
+  --sui-focus-ring-width:3px !important;
+  /* สีตัวอักษร */
+  --sui-primary-foreground-color:#263746 !important;
+  --sui-secondary-foreground-color:#46586A !important;
+  --sui-tertiary-foreground-color:#627387 !important;
+  /* สีพื้นหลังและเส้นขอบ */
+  --sui-primary-background-color:#FFFFFF !important;
+  --sui-content-background-color:#FFFFFF !important;
+  --sui-secondary-background-color:#F5F8FB !important;
+  --sui-tertiary-background-color:#E8F1F8 !important;
+  --sui-primary-border-color:#D5E2EE !important;
+  --sui-secondary-border-color:#E3ECF4 !important;
+  /* ฟอนต์และขนาดตัวอักษร (เนื้อหาไม่ต่ำกว่า 14-16px) */
+  --sui-font-family-default:"Sarabun","Noto Sans Thai",system-ui,sans-serif !important;
+  --sui-heading-font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif !important;
+  --sui-control-font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif !important;
+  --sui-textbox-font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif !important;
+  --sui-font-size-default:16px !important;
+  --sui-font-size-small:14px !important;
+  --sui-font-size-x-small:13px !important;
+  --sui-font-size-large:19px !important;
+  --sui-control-font-size:16px !important;
+  --sui-textbox-font-size:16px !important;
+  /* ปุ่มและช่องกรอกใหญ่ขึ้น กดง่ายขึ้น */
+  --sui-control-medium-height:42px !important;
+  --sui-button-medium-height:42px !important;
+  --sui-button-large-height:48px !important;
+  --sui-textbox-height:42px !important;
+  /* มุมโค้ง 10-14px */
+  --sui-button-medium-border-radius:10px !important;
+  --sui-button-large-border-radius:12px !important;
+  --sui-control-medium-border-radius:10px !important;
+  --sui-textbox-border-radius:10px !important;
+  --sui-listbox-border-radius:12px !important;
+ }
+</style>
+</head>
+<body>
+<!-- Sveltia (ล็อกเวอร์ชัน) ต้องเป็นสคริปต์ธรรมดา ไม่ใส่ type="module" เพราะ preview.js ต้องเห็น window.CMS ทันทีที่โหลด -->
+<script src="https://unpkg.com/@sveltia/cms@0.263.0/dist/sveltia-cms.js"></script>
+<script src="/admin/preview.js"></script>
+
+<!-- ===== หน้าภาพรวม (Dashboard) ฝังในหน้า CMS นี้ =====
+     ปุ่ม "หน้าภาพรวม" มุมขวาล่าง เปิดหน้า dashboard.html เต็มจอทับ CMS
+     ถ้าไม่ต้องการ ลบทั้งบล็อกนี้ได้เลย (ตั้งแต่ความเห็นนี้ถึงบรรทัด หน้าภาพรวม จบ) ไม่กระทบ CMS -->
+<script>
+(function(){
+  var css=document.createElement('style');
+  css.textContent=
+    '#dash-btn{position:fixed;right:72px;bottom:16px;z-index:2147483000;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid #fff;background:#438FCB;color:#fff;font:600 17px "Sarabun",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(38,55,70,.3)}'+
+    '#dash-btn:hover{background:#2F73AA}#dash-btn:focus-visible{outline:3px solid #1d4f7c;outline-offset:2px}'+
+    '#dash-overlay{position:fixed;inset:0;z-index:2147483001;background:#F5F8FB;display:none}'+
+    '#dash-overlay.open{display:block}'+
+    '#dash-overlay iframe{width:100%;height:100%;border:0;display:block}';
+  document.documentElement.appendChild(css);
+
+  var btn=document.createElement('button');
+  btn.id='dash-btn';btn.type='button';btn.textContent='หน้าภาพรวม';
+  btn.setAttribute('aria-haspopup','dialog');
+
+  var ov=document.createElement('div');
+  ov.id='dash-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','หน้าภาพรวม');
+
+  var frame=null;
+  function openDash(){
+    if(!frame){frame=document.createElement('iframe');frame.title='หน้าภาพรวม';frame.src='dashboard.html?embed=1';ov.appendChild(frame)}
+    ov.classList.add('open');btn.style.display='none';
+  }
+  function closeDash(){ov.classList.remove('open');btn.style.display='';btn.focus&&btn.focus()}
+
+  btn.addEventListener('click',openDash);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeDash()});
+  window.addEventListener('message',function(e){
+    if(e.origin!==location.origin)return;
+    var d=e.data||{};
+    if(d.type==='dash-close'){closeDash()}
+    else if(d.type==='sveltia-goto'&&typeof d.hash==='string'&&/^#\/[A-Za-z0-9_\-\/%.]*$/.test(d.hash)){
+      closeDash();location.hash=d.hash;
+    }
+  });
+
+  document.documentElement.appendChild(ov);
+  document.documentElement.appendChild(btn);
+})();
+</script>
+<!-- ===== หน้าภาพรวม จบ ===== -->
+</body></html>

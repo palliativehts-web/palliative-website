@@ -1,0 +1,358 @@
+# ตั้งค่า Sveltia CMS (หน้าแก้ไขเนื้อหาที่ /admin)
+backend:
+  name: github
+  repo: palliativehts-web/palliative-website
+  branch: main
+# คลังรูปภาพ: รูปที่อัปโหลดใหม่ทุกที่จะเก็บรวมในโฟลเดอร์เดียว (ดู/เลือกซ้ำได้ที่แท็บ Media)
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  # ============ 1) บทความ (งานที่ทำบ่อยที่สุด จึงอยู่บนสุด) ============
+  - name: articles
+    label: บทความ
+    icon: article
+    label_singular: บทความ
+    description: "เขียนและแก้ไขบทความของเว็บไซต์ ถ้ายังเขียนไม่เสร็จให้เปิดสวิตช์ ฉบับร่าง ไว้ก่อน บทความจะยังไม่แสดงบนเว็บ"
+    folder: content/articles
+    create: true
+    extension: json
+    format: json
+    slug: "a{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
+    identifier_field: title
+    summary: "{{title}}"
+    view_filters:
+      - {label: "ฉบับร่าง (ยังไม่แสดงบนเว็บ)", field: draft, pattern: true}
+      - {label: "เผยแพร่แล้ว (แสดงบนเว็บ)", field: draft, pattern: false}
+      - {label: "ขึ้นหน้าหลัก", field: featured, pattern: true}
+    fields:
+      - {label: หัวข้อบทความ, name: title, widget: string, hint: "ชื่อที่ผู้อ่านเห็น ควรสั้นและเข้าใจง่าย"}
+      - {label: วันที่เผยแพร่, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "บทความที่ใหม่กว่าจะขึ้นก่อน"}
+      - {label: รูปปก, name: image, widget: image, required: false, hint: "กดปุ่ม Browse เพื่อเลือกรูปที่เคยอัปโหลดไว้ในคลัง หรืออัปโหลดรูปใหม่ แนะนำไฟล์ JPG หรือ PNG ขนาดไม่เกิน 1 MB เพื่อให้เว็บโหลดเร็ว"}
+      - {label: "ข้อความย่อ (แสดงในการ์ดและหน้าหลัก)", name: excerpt, widget: text, hint: "สั้นๆ 2-3 บรรทัด"}
+      - label: เนื้อหาเต็ม
+        name: body
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        hint: "ใช้แถบเครื่องมือด้านบนใส่หัวข้อย่อย ตัวหนา ตัวเอียง ลิงก์ และรูปภาพ"
+      - {label: "ขึ้นหน้าหลัก (แสดงในส่วนบทความ)", name: featured, widget: boolean, default: false, hint: "หน้าหลักแสดงบทความเด่น 1 ชิ้นใหญ่ + 2 ชิ้นรอง"}
+      - {label: "ฉบับร่าง (เปิดสวิตช์ = ยังไม่แสดงบนเว็บ)", name: draft, widget: boolean, default: false, hint: "ยังเขียนไม่เสร็จ? เปิดสวิตช์นี้ไว้ก่อน แล้วค่อยปิดเมื่อพร้อมเผยแพร่"}
+      - {label: "ลำดับ (ไม่จำเป็น)", name: order, widget: number, value_type: int, required: false, hint: "ใช้กับบทความที่ไม่มีวันที่: เลขน้อยแสดงก่อน"}
+
+  - divider: true
+  # ============ 1.5) ความรู้ (คลังความรู้และคู่มือ แยกจากบทความ) ============
+  - name: knowledge
+    label: "ความรู้ › แก้ไขเนื้อหา"
+    label_singular: ความรู้
+    icon: menu_book
+    description: "เขียนและแก้ไขเรื่องความรู้ที่แสดงในหน้า ความรู้ ของเว็บ กรอกแค่ ชื่อเรื่อง ก็บันทึกได้ ช่องอื่นเติมเมื่อพร้อม เรื่องที่ตั้งสถานะ ฉบับร่าง จะยังไม่แสดงบนเว็บ (จัดการหมวดหมู่ได้ที่เมนู ความรู้ › แก้ไขหมวดหมู่)"
+    folder: content/knowledge
+    create: true
+    extension: json
+    format: json
+    slug: "k{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields: [title, published_at, updated_at, status]
+    view_filters:
+      - {label: "ฉบับร่าง (ยังไม่แสดงบนเว็บ)", field: status, pattern: draft}
+      - {label: "เผยแพร่แล้ว (แสดงบนเว็บ)", field: status, pattern: published}
+    view_groups:
+      - {label: "หมวดหมู่", field: category}
+    fields:
+      - {label: ชื่อเรื่อง, name: title, widget: string, hint: "ชื่อที่ผู้อ่านเห็น ควรสั้นและเข้าใจง่าย"}
+      - {label: "คำอธิบายสั้น", name: summary, widget: text, required: false, hint: "2-3 บรรทัด แสดงในรายการและเป็นคำนำของเรื่อง"}
+      - {label: "หมวดหมู่", name: category, widget: relation, collection: knowledge_categories, search_fields: [name_th], value_field: "{{slug}}", display_fields: [name_th], required: false, hint: "เพิ่มหรือแก้หมวดหมู่ได้ที่เมนู ความรู้ › แก้ไขหมวดหมู่ (ไม่เลือกก็ได้ เรื่องจะขึ้นในหมวด ทั้งหมด)"}
+      - {label: "รูปปก", name: cover, widget: image, required: false, hint: "แนะนำไฟล์ JPG, PNG หรือ WebP ขนาดไม่เกิน 1 MB"}
+      - {label: "คำอธิบายรูปปก (Alt Text)", name: cover_alt, widget: string, required: false, hint: "อธิบายรูปสั้นๆ สำหรับผู้ใช้โปรแกรมอ่านหน้าจอ"}
+      - {label: "คำค้นหา (Tags)", name: tags, widget: list, required: false, hint: "พิมพ์คำแล้วกด Enter เพิ่มได้หลายคำ ใช้ช่วยค้นหา"}
+      - {label: "ผู้จัดทำ / หน่วยงาน", name: owner, widget: string, required: false, default: "ศูนย์บริรักษ์ ศิริราช"}
+      - label: เนื้อหา
+        name: body
+        widget: markdown
+        required: false
+        editor_components: [image]
+        hint: "ใช้หัวข้อ (H2/H3) แบ่งส่วน เว็บจะสร้างสารบัญให้เอง ใส่กล่องเคล็ดลับด้วยการพิมพ์ในบล็อกคำอ้างอิงว่า [!TIP] ตามด้วยข้อความ และกล่องข้อควรระวังด้วย [!WARNING] ตารางพิมพ์ในโหมด Markdown ได้"
+      - {label: "ไฟล์ PDF สำหรับดาวน์โหลด (ถ้ามี)", name: pdf, widget: file, required: false, hint: "อัปโหลดเฉพาะไฟล์ .pdf แนะนำไม่เกิน 10 MB"}
+      - {label: "ชื่อไฟล์ PDF ที่แสดง", name: pdf_title, widget: string, required: false, hint: "เช่น คู่มือการดูแลผู้ป่วยที่บ้าน (PDF)"}
+      - {label: "ความรู้ที่เกี่ยวข้อง (ไม่จำเป็น)", name: related, widget: relation, collection: knowledge, search_fields: [title], value_field: "{{slug}}", display_fields: [title], multiple: true, required: false, hint: "ถ้าไม่เลือก เว็บจะแนะนำเรื่องในหมวดเดียวกันให้เอง"}
+      - {label: "วันที่เผยแพร่", name: published_at, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "เรื่องที่ใหม่กว่าจะขึ้นก่อน"}
+      - {label: "วันที่ปรับปรุงล่าสุด", name: updated_at, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "ใส่เมื่อแก้ไขเนื้อหาสำคัญ (ไม่ใส่ก็ได้)"}
+      - label: "สถานะ"
+        name: status
+        widget: select
+        required: false
+        default: draft
+        options:
+          - {label: "ฉบับร่าง (ยังไม่แสดงบนเว็บ)", value: draft}
+          - {label: "เผยแพร่แล้ว (แสดงบนเว็บ)", value: published}
+        hint: "เลือก เผยแพร่แล้ว เมื่อพร้อม จากนั้นกดบันทึก/เผยแพร่ เว็บจะอัปเดตภายใน 1-2 นาที (ตั้งเวลาเผยแพร่ล่วงหน้าไม่ได้)"
+
+  # ============ 1.6) หมวดหมู่ความรู้ ============
+  - name: knowledge_categories
+    label: "ความรู้ › แก้ไขหมวดหมู่"
+    label_singular: หมวดหมู่
+    icon: category
+    description: "เพิ่ม แก้ไข และเรียงลำดับหมวดหมู่ที่แสดงในแถบด้านข้างของหน้า ความรู้ ก่อนเพิ่มหมวดใหม่ ให้ดูรายการข้างล่างว่ามีชื่อนี้อยู่แล้วหรือไม่ (ชื่อซ้ำเว็บจะรวมเป็นหมวดเดียว) และก่อนลบหมวดหมู่ ให้ย้ายเรื่องความรู้ในหมวดนั้นไปหมวดอื่นก่อน"
+    folder: content/knowledge-categories
+    create: true
+    extension: json
+    format: json
+    slug: "c{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
+    identifier_field: name_th
+    summary: "{{name_th}}"
+    sortable_fields: [order, name_th]
+    fields:
+      - {label: "ชื่อหมวดหมู่ (ภาษาไทย)", name: name_th, widget: string}
+      - {label: "ชื่อหมวดหมู่ (ภาษาอังกฤษ)", name: name_en, widget: string, required: false}
+      - {label: "คำอธิบาย", name: description, widget: text, required: false}
+      - {label: "รูปหรือไอคอนประจำหมวด (ไม่จำเป็น)", name: image, widget: image, required: false}
+      - {label: "ลำดับการแสดงผล", name: order, widget: number, value_type: int, default: 99, required: false, hint: "เลขน้อยแสดงก่อน (ไม่ใส่ก็ได้)"}
+
+  - divider: true
+  # ============ 2) เรื่องสั้นและหนังสือ ============
+  - name: data
+    label: เรื่องสั้นและหนังสือ
+    icon: auto_stories
+    description: "เพิ่มหรือแก้ไขรายการเรื่องสั้นและหนังสือที่แสดงบนเว็บไซต์"
+    files:
+      - name: stories
+        label: "รายการเรื่องสั้นและหนังสือทั้งหมด"
+        file: data/stories.json
+        fields:
+          - label: รายการหนังสือ
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - {label: รหัสลิงก์, name: id, widget: string, hint: "ใช้ภาษาอังกฤษตัวพิมพ์เล็ก ไม่เว้นวรรค และไม่ซ้ำกับเล่มอื่น ไม่ควรเปลี่ยนหลังเผยแพร่แล้ว"}
+              - {label: ชื่อหนังสือ, name: title, widget: string}
+              - {label: ผู้แต่ง, name: author, widget: string}
+              - {label: ปก, name: cover, widget: image, required: false}
+              - {label: คำอธิบาย, name: description, widget: text}
+              - {label: "ลิงก์ปุ่มอ่าน (เว้นว่างได้)", name: link, widget: string, required: false, hint: "เว้นว่าง = ไม่แสดงปุ่ม อ่าน (ใช้กับหนังสือที่แนะนำเฉยๆ ไม่มีลิงก์ให้ไปอ่าน)"}
+
+  - divider: true
+  # ============ 3) แก้ไขหน้าเว็บ (เนื้อหาของแต่ละหน้า) ============
+  - name: pages
+    label: แก้ไขหน้าเว็บ
+    icon: web
+    description: "แก้ข้อความและรูปของแต่ละหน้า เมื่อกดเผยแพร่แล้ว เว็บจริงจะเปลี่ยนภายในประมาณ 1-2 นาที"
+    files:
+      - name: home
+        label: หน้าหลัก
+        file: data/pages/home.json
+        fields:
+          - label: "ปุ่มบนภาพหลัก"
+            name: hero
+            widget: object
+            fields:
+              - {label: ข้อความบนปุ่ม, name: button_text, widget: string}
+              - label: "ลิงก์ไปหน้าในเว็บ (เลือกจากรายการ)"
+                name: page
+                widget: select
+                required: false
+                options:
+                  - {label: "หน้าหลัก", value: home}
+                  - {label: "โพสต์", value: posts}
+                  - {label: "เกี่ยวกับ", value: about}
+                  - {label: "บทความ", value: articles}
+                  - {label: "ความรู้", value: knowledge}
+                  - {label: "เรื่องสั้นและหนังสือ", value: stories}
+                  - {label: "สื่อ", value: media}
+                  - {label: "ติดต่อเรา", value: contact}
+              - {label: "หรือใส่ลิงก์ภายนอก เช่น https://… (ถ้าใส่ จะใช้ช่องนี้แทนช่องด้านบน)", name: url, widget: string, required: false}
+          - label: "ส่วนที่ 1: ทำความรู้จัก (หัวข้อ + การ์ดความรู้ล่าสุด 4 ใบ)"
+            name: intro
+            widget: object
+            fields:
+              - {label: หัวข้อ, name: title, widget: string}
+              - {label: ข้อความนำ, name: lead, widget: text}
+              - label: "การ์ดสำรอง (ใช้เมื่อโหลดความรู้ไม่ได้)"
+                hint: "ตอนนี้หน้าหลักแสดงความรู้ล่าสุด 4 เรื่องจากเมนู ความรู้ แทนการ์ดชุดนี้ การ์ดชุดนี้เก็บไว้เป็นตัวสำรอง ไม่ต้องแก้"
+                name: cards
+                widget: list
+                collapsed: true
+                summary: "{{fields.title}}"
+                allow_add: false
+                allow_remove: false
+                fields:
+                  - {label: รูป, name: image, widget: image, required: false}
+                  - {label: ชื่อการ์ด, name: title, widget: string}
+                  - {label: คำอธิบาย, name: text, widget: text}
+                  - label: "ลิงก์ไปหน้าในเว็บ (เลือกจากรายการ)"
+                    name: page
+                    widget: select
+                    required: false
+                    options:
+                      - {label: "หน้าหลัก", value: home}
+                      - {label: "โพสต์", value: posts}
+                      - {label: "เกี่ยวกับ", value: about}
+                      - {label: "บทความ", value: articles}
+                      - {label: "ความรู้", value: knowledge}
+                      - {label: "เรื่องสั้นและหนังสือ", value: stories}
+                      - {label: "สื่อ", value: media}
+                      - {label: "ติดต่อเรา", value: contact}
+                  - {label: "หรือใส่ลิงก์ภายนอก เช่น https://… (ถ้าใส่ จะใช้ช่องนี้แทนช่องด้านบน)", name: url, widget: string, required: false}
+          - label: "ส่วนที่ 2: การดูแลแบบประคับประคอง (ไอคอน 6 ช่อง)"
+            name: care
+            widget: object
+            fields:
+              - {label: หัวข้อ, name: title, widget: string}
+              - {label: "ข้อความอธิบาย (เว้นบรรทัดว่าง = ย่อหน้าใหม่)", name: text, widget: text}
+              - label: ช่องไอคอน
+                name: items
+                widget: list
+                collapsed: true
+                summary: "{{fields.title}}"
+                allow_add: false
+                allow_remove: false
+                fields:
+                  - label: ไอคอน
+                    name: icon
+                    widget: select
+                    options:
+                      - {label: "คน (ร่างกาย)", value: body}
+                      - {label: "หัวใจ (จิตใจ)", value: heart}
+                      - {label: "แสงอาทิตย์ (จิตวิญญาณ)", value: spirit}
+                      - {label: "บ้าน (ครอบครัว)", value: family}
+                      - {label: "คนหลายคน (สังคม)", value: social}
+                      - {label: "ปฏิทิน (วางแผน)", value: plan}
+                  - {label: ชื่อ, name: title, widget: string}
+                  - {label: คำอธิบายสั้น, name: text, widget: string}
+                  - label: "ลิงก์ไปหน้าในเว็บ (เลือกจากรายการ)"
+                    name: page
+                    widget: select
+                    required: false
+                    options:
+                      - {label: "หน้าหลัก", value: home}
+                      - {label: "โพสต์", value: posts}
+                      - {label: "เกี่ยวกับ", value: about}
+                      - {label: "บทความ", value: articles}
+                      - {label: "ความรู้", value: knowledge}
+                      - {label: "เรื่องสั้นและหนังสือ", value: stories}
+                      - {label: "สื่อ", value: media}
+                      - {label: "ติดต่อเรา", value: contact}
+                  - {label: "หรือใส่ลิงก์ภายนอก เช่น https://… (ถ้าใส่ จะใช้ช่องนี้แทนช่องด้านบน)", name: url, widget: string, required: false}
+          - {label: "หัวข้อส่วนบทความ", name: articles_title, widget: string}
+          - {label: "หัวข้อส่วนติดต่อเรา", name: contact_title, widget: string}
+
+      - name: about
+        label: เกี่ยวกับ
+        file: data/pages/about.json
+        fields:
+          - {label: รูปด้านบน, name: image, widget: image, required: false}
+          - {label: คำอธิบายรูป (สำหรับผู้พิการทางสายตา), name: image_alt, widget: string, required: false}
+          - {label: หัวข้อ, name: title, widget: string}
+          - {label: "เนื้อหา (เว้นบรรทัดว่าง = ย่อหน้าใหม่ / ใส่ **ข้อความ** = ตัวสีม่วง)", name: body, widget: text}
+          - {label: หัวข้อส่วนบริการ, name: services_title, widget: string}
+          - label: "บริการ (3 ช่อง)"
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            allow_add: false
+            allow_remove: false
+            fields:
+              - {label: "รูป (ไม่ใช้แล้ว ซ่อนจากฟอร์ม)", name: image, widget: hidden, required: false}
+              - {label: ชื่อบริการ, name: title, widget: string}
+              - {label: คำอธิบาย, name: text, widget: text}
+          - {label: "ข้อความปิดท้ายหน้า", name: tagline, widget: string}
+
+      - name: media
+        label: สื่อ (แกลเลอรีรูป)
+        file: data/pages/media.json
+        fields:
+          - {label: หัวข้อหน้า, name: title, widget: string}
+          - {label: ข้อความใต้หัวข้อ, name: intro, widget: text}
+          - label: "รูปในแกลเลอรี (เพิ่ม / ลบ / ลากสลับลำดับได้)"
+            name: images
+            widget: list
+            collapsed: true
+            summary: "{{fields.alt}}"
+            fields:
+              - {label: รูป, name: image, widget: image}
+              - {label: "คำอธิบายรูป (สั้นๆ)", name: alt, widget: string, required: false}
+
+  # ============ 4) ตั้งค่าเว็บไซต์ (แก้นานๆ ครั้ง) ============
+  - name: site_settings
+    label: ตั้งค่าเว็บไซต์
+    icon: settings
+    description: "ชื่อเว็บ โลโก้ เมนู ส่วนท้าย และข้อมูลติดต่อ แก้นานๆ ครั้ง เมื่อกดเผยแพร่แล้ว เว็บจริงจะเปลี่ยนภายในประมาณ 1-2 นาที"
+    files:
+      - name: settings
+        label: "ตั้งค่าเว็บไซต์ (ชื่อเว็บ โลโก้ เมนู ส่วนท้าย)"
+        file: data/pages/settings.json
+        fields:
+          - {label: ชื่อเว็บ, name: site_name, widget: string, hint: "แสดงบนแท็บเบราว์เซอร์และข้อความอธิบายโลโก้"}
+          - {label: "ข้อความใต้โลโก้ (ส่วนท้ายเว็บ)", name: tagline, widget: text, hint: "แสดงใต้โลโก้ที่ส่วนท้ายของทุกหน้า"}
+          - {label: โลโก้, name: logo, widget: image, required: false, hint: "ถ้าไม่เปลี่ยน ให้เว้นไว้ตามเดิม ถ้าเปลี่ยน แนะนำไฟล์ PNG พื้นโปร่งใส ตัดขอบว่างรอบโลโก้ออก และตั้งชื่อไฟล์เป็นภาษาอังกฤษไม่มีเว้นวรรค เช่น logo.png"}
+          - label: "เมนูด้านบน (แก้ชื่อ / ซ่อน-แสดง / ลากสลับลำดับได้)"
+            hint: "แก้ชื่อที่แสดงในเมนูได้ เปิดหรือปิดสวิตช์ แสดงในเมนู เพื่อแสดงหรือซ่อนหน้านั้น"
+            name: menu
+            widget: list
+            collapsed: false
+            summary: "{{fields.label}}"
+            allow_add: false
+            allow_remove: false
+            fields:
+              - label: "หน้าปลายทาง (ห้ามเปลี่ยน)"
+                name: page
+                widget: select
+                options:
+                  - {label: "หน้าหลัก", value: home}
+                  - {label: "โพสต์", value: posts}
+                  - {label: "เกี่ยวกับ", value: about}
+                  - {label: "บทความ", value: articles}
+                  - {label: "ความรู้", value: knowledge}
+                  - {label: "เรื่องสั้นและหนังสือ", value: stories}
+                  - {label: "สื่อ", value: media}
+                  - {label: "ติดต่อเรา", value: contact}
+              - {label: ชื่อที่แสดงในเมนู, name: label, widget: string}
+              - {label: แสดงในเมนู, name: show, widget: boolean, default: true}
+          - label: "ส่วนท้ายเว็บ: คอลัมน์ลิงก์ (2 คอลัมน์)"
+            name: footer_columns
+            widget: list
+            summary: "{{fields.title}}"
+            allow_add: false
+            allow_remove: false
+            fields:
+              - {label: หัวข้อคอลัมน์, name: title, widget: string}
+              - label: ลิงก์ในคอลัมน์
+                name: links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - {label: ข้อความ, name: label, widget: string, hint: "ถ้าต้องการให้กดได้ ให้เลือกหน้าในเว็บหรือใส่ลิงก์ภายนอกด้านล่าง"}
+                  - label: "ลิงก์ไปหน้าในเว็บ (เลือกจากรายการ)"
+                    name: page
+                    widget: select
+                    required: false
+                    options:
+                      - {label: "หน้าหลัก", value: home}
+                      - {label: "โพสต์", value: posts}
+                      - {label: "เกี่ยวกับ", value: about}
+                      - {label: "บทความ", value: articles}
+                      - {label: "ความรู้", value: knowledge}
+                      - {label: "เรื่องสั้นและหนังสือ", value: stories}
+                      - {label: "สื่อ", value: media}
+                      - {label: "ติดต่อเรา", value: contact}
+                  - {label: "หรือใส่ลิงก์ภายนอก เช่น https://… (ถ้าใส่ จะใช้ช่องนี้แทนช่องด้านบน)", name: url, widget: string, required: false}
+          - {label: "ส่วนท้ายเว็บ: หัวข้อคอลัมน์ติดต่อ", name: footer_contact_title, widget: string}
+          - {label: "ส่วนท้ายเว็บ: ข้อความลิขสิทธิ์", name: copyright, widget: string}
+
+      - name: contact
+        label: "ติดต่อเรา (แสดงที่ส่วนท้ายเว็บและหน้าติดต่อเรา)"
+        file: data/pages/contact.json
+        fields:
+          - {label: เบอร์โทรศัพท์, name: phone, widget: string, required: false, hint: "ใส่เบอร์จริงของหน่วยงาน ตรวจสอบให้ถูกต้องก่อนเผยแพร่"}
+          - {label: อีเมล, name: email, widget: string, required: false, hint: "ใส่อีเมลจริงของหน่วยงาน ตรวจสอบให้ถูกต้องก่อนเผยแพร่"}
+          - {label: ที่อยู่, name: address, widget: text, required: false}
+          - {label: เวลาทำการ, name: hours, widget: string, required: false, hint: "เช่น จันทร์–ศุกร์ 08:00–16:00 (เว้นว่างได้)"}
+          - {label: หัวข้อหน้า, name: page_title, widget: string}
+          - {label: ข้อความใต้หัวข้อ, name: page_intro, widget: text}
+          - {label: ป้ายเล็กด้านบนกล่องข้อมูล, name: panel_kicker, widget: string, required: false}
+          - {label: หัวข้อกล่องข้อมูล, name: panel_title, widget: string}
+          - {label: ข้อความกล่องข้อมูล, name: panel_text, widget: text}
+          - {label: หัวข้อฟอร์ม, name: form_title, widget: string}
+          - {label: ข้อความใต้หัวข้อฟอร์ม, name: form_intro, widget: text}
