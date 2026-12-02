@@ -2,7 +2,9 @@
 backend:
   name: github
   repo: palliativehts-web/palliative-website
-  branch: main
+  # แก้ในแบรนช์ draft เพื่อรวมการแก้ไขหลายอย่างไว้ก่อน แล้วค่อยรวมเข้า main (เผยแพร่จริง) ครั้งเดียว ประหยัดเครดิต Netlify
+  # (ต้องสร้างแบรนช์ draft บน GitHub ก่อน ถ้ายังไม่สร้าง ให้ใช้ branch: main ไปก่อน)
+  branch: draft
 # คลังรูปภาพ: รูปที่อัปโหลดใหม่ทุกที่จะเก็บรวมในโฟลเดอร์เดียว (ดู/เลือกซ้ำได้ที่แท็บ Media)
 media_folder: images/uploads
 public_folder: /images/uploads
