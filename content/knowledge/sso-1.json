@@ -1,9 +1,8 @@
 {
   "title": "คู่มือประเมินภาวะสับสนของแบบประเมิน Memorial Delirium Assessment Scale Thai Version (MDAS-T)",
-  "slug": "sso",
   "summary": ".",
   "category": "sso",
-  "cover": "/images/uploads/Blue Medical Delirium Guideline Cover.png",
+  "cover": "/images/uploads/รูป palliative care/Blue Medical Delirium Guideline Cover.png",
   "cover_alt": "",
   "tags": [],
   "owner": "ศูนย์บริรักษ์ ศิริราช",
@@ -14,6 +13,7 @@
   "published_at": "2026-11-13",
   "updated_at": "2026-11-13",
   "status": "published",
+  "seo_description": "",
   "seo_title": "",
-  "seo_description": ""
+  "slug": "sso"
 }
